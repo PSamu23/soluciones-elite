@@ -1402,3 +1402,282 @@ footer {
   .real-gallery { grid-template-columns: 1fr; }
   .real-gallery img { height: 320px; }
 }
+
+/* ══════════════════════════════════════════════════════════
+   REDISEÑO PREMIUM GSE — azul marino #012C3C + dorado
+   Unifica toda la página (antes solo Tours 360 era oscuro).
+   Solo capa visual: no cambia formulario, SEO ni funciones.
+   ══════════════════════════════════════════════════════════ */
+:root {
+  --c-bg: #012C3C;
+  --c-text: #F4F7F8;
+  --c-muted: #B9CBD2;
+  --c-border: rgba(201,168,76,0.28);
+  --glass-bg: rgba(3,52,71,0.72);
+  --glass-border: rgba(201,168,76,0.35);
+  --glass-shadow: 0 18px 48px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.08);
+  --shadow-sm: 0 4px 16px rgba(0,0,0,0.30);
+  --shadow-md: 0 14px 40px rgba(0,0,0,0.38);
+  --shadow-lg: 0 28px 72px rgba(0,0,0,0.48);
+}
+body {
+  background:
+    radial-gradient(1100px 520px at 85% -5%, rgba(201,168,76,0.16), transparent 60%),
+    radial-gradient(900px 600px at -10% 35%, rgba(10,74,99,0.55), transparent 62%),
+    linear-gradient(180deg, #011C27 0%, #012C3C 38%, #01141D 100%);
+  color: var(--c-text);
+}
+::selection { background: rgba(201,168,76,0.55); color: #012C3C; }
+
+/* ── Botones dorados premium ── */
+.glass-btn {
+  background: linear-gradient(135deg, #E8C96A 0%, #C9A84C 52%, #A8842F 100%);
+  border-color: rgba(255,231,160,0.75);
+  color: #012C3C;
+  box-shadow: 0 12px 34px rgba(201,168,76,0.32), inset 0 1px 0 rgba(255,255,255,0.55);
+}
+.glass-btn:hover {
+  background: linear-gradient(135deg, #F2D98A 0%, #D9B85C 55%, #B8934A 100%);
+  border-color: rgba(255,240,190,0.95);
+  box-shadow: 0 18px 44px rgba(201,168,76,0.42), inset 0 1px 0 rgba(255,255,255,0.65);
+}
+.btn-wa-nav, .btn-wa-mob, .btn-wa-hero, .btn-wa-cta {
+  background: linear-gradient(135deg, #2BE07A 0%, #1DA851 58%, #128C3A 100%);
+  border-color: rgba(160,255,200,0.65);
+  color: #fff;
+  box-shadow: 0 12px 34px rgba(37,211,102,0.30), inset 0 1px 0 rgba(255,255,255,0.45);
+}
+.btn-wa-nav:hover, .btn-wa-mob:hover, .btn-wa-hero:hover, .btn-wa-cta:hover {
+  background: linear-gradient(135deg, #3CEC88 0%, #22B95C 58%, #159A44 100%);
+  border-color: rgba(190,255,215,0.9);
+  color: #fff;
+}
+.btn-secondary {
+  background: rgba(1,44,60,0.55);
+  border-color: rgba(201,168,76,0.65);
+  color: #F2D98A;
+}
+.btn-secondary:hover { background: rgba(10,74,99,0.72); border-color: #E8C96A; color: #fff; }
+
+/* ── Navegación oscura siempre ── */
+#navbar {
+  background: linear-gradient(180deg, rgba(1,20,29,0.82), rgba(1,20,29,0.38) 78%, transparent);
+}
+#navbar.scrolled {
+  background: rgba(1,28,39,0.92);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: 0 1px 0 rgba(201,168,76,0.45), 0 14px 38px rgba(0,0,0,0.42);
+}
+.logo-text, #navbar.nav--over-hero:not(.scrolled) .logo-text { color: #fff; }
+.nav-link, #navbar.nav--over-hero:not(.scrolled) .nav-link { color: rgba(255,255,255,0.90); opacity: 1; }
+.nav-link:hover, #navbar.nav--over-hero:not(.scrolled) .nav-link:hover {
+  background: rgba(201,168,76,0.16);
+  color: #F2D98A;
+}
+.hamburger span, #navbar.nav--over-hero:not(.scrolled) .hamburger span { background: #F2D98A; }
+.mobile-menu {
+  background: rgba(1,28,39,0.97);
+  border-bottom: 1px solid rgba(201,168,76,0.45);
+  box-shadow: 0 24px 54px rgba(0,0,0,0.5);
+}
+.mob-link { color: #fff; border-bottom-color: rgba(201,168,76,0.22); }
+.mob-link:hover { color: #F2D98A; }
+
+/* ── Hero más impactante ── */
+#hero { background: #01141D; }
+.hero-bg-video { filter: saturate(1.08) contrast(1.06); }
+.hero-bg-video-overlay {
+  background:
+    radial-gradient(760px 420px at 82% 22%, rgba(201,168,76,0.22), transparent 62%),
+    linear-gradient(90deg, rgba(1,20,29,0.92) 0%, rgba(1,44,60,0.72) 52%, rgba(1,44,60,0.28) 100%),
+    linear-gradient(180deg, rgba(1,20,29,0.55) 0%, transparent 38%, rgba(1,20,29,0.92) 100%);
+}
+.hero-badge, #hero.hero--dark-bg .hero-badge {
+  background: rgba(201,168,76,0.16);
+  border-color: rgba(232,201,106,0.75);
+  color: #F2D98A;
+  box-shadow: 0 0 0 1px rgba(201,168,76,0.12), 0 10px 30px rgba(0,0,0,0.35);
+}
+.hero-title, #hero.hero--dark-bg .hero-title {
+  color: #fff;
+  font-size: clamp(2.9rem, 6.2vw, 5rem);
+  text-shadow: 0 4px 34px rgba(0,0,0,0.62);
+}
+.hero-sub, #hero.hero--dark-bg .hero-sub { color: rgba(235,244,247,0.88); }
+.stat-value { color: #F2D98A; }
+.stat-label { color: rgba(235,244,247,0.72); }
+.scroll-indicator, #hero.hero--dark-bg .scroll-indicator { color: rgba(242,217,138,0.9); }
+
+/* ── Encabezados de sección ── */
+.section-label { color: #E8C96A; letter-spacing: 0.16em; }
+.section-label::after {
+  content: '';
+  display: block;
+  width: 54px;
+  height: 2px;
+  margin: 12px auto 0;
+  background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+}
+.section-header h2 { color: #fff; }
+.section-header p { color: #B9CBD2; }
+
+/* ── Servicios: oscuro premium ── */
+#servicios {
+  background:
+    radial-gradient(900px 460px at 90% 0%, rgba(201,168,76,0.14), transparent 60%),
+    linear-gradient(180deg, #01141D 0%, #012C3C 55%, #022A3A 100%);
+  border-top: 1px solid rgba(201,168,76,0.35);
+}
+.service-card {
+  background: linear-gradient(165deg, rgba(7,63,84,0.96), rgba(1,32,45,0.98));
+  border: 1px solid rgba(201,168,76,0.42);
+  box-shadow: 0 22px 54px rgba(0,0,0,0.44), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.service-card::before { transform: scaleX(1); height: 2px; background: linear-gradient(90deg, transparent, #E8C96A, transparent); }
+.service-card:hover {
+  border-color: rgba(232,201,106,0.85);
+  box-shadow: 0 34px 72px rgba(0,0,0,0.55), 0 0 0 1px rgba(201,168,76,0.25);
+}
+.service-photo { border-bottom: 1px solid rgba(201,168,76,0.45); }
+.service-tag {
+  background: rgba(201,168,76,0.16);
+  color: #F2D98A;
+  border-color: rgba(232,201,106,0.65);
+}
+.service-title { color: #fff; }
+.service-desc { color: #B9CBD2; }
+.feature-item { color: #E7F0F3; }
+.tours-banner {
+  border: 1px solid rgba(232,201,106,0.65);
+  box-shadow: 0 26px 62px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.10);
+}
+
+/* ── Trabajo real: contraste claro ── */
+#trabajo-real {
+  background:
+    radial-gradient(820px 420px at 8% 0%, rgba(201,168,76,0.20), transparent 60%),
+    linear-gradient(180deg, #FBF7EA 0%, #F3EAD2 100%);
+  border-top: 2px solid #C9A84C;
+  border-bottom: 2px solid #C9A84C;
+}
+#trabajo-real .section-label { color: #8B6B20; }
+#trabajo-real .section-header h2 { color: #012C3C; }
+#trabajo-real .section-header p { color: #40565F; }
+.real-gallery figure {
+  border: 2px solid rgba(201,168,76,0.75);
+  box-shadow: 0 20px 46px rgba(1,44,60,0.28);
+}
+
+/* ── Nosotros / por qué elegirnos: oscuro ── */
+#nosotros {
+  background:
+    radial-gradient(880px 480px at 12% 8%, rgba(201,168,76,0.13), transparent 60%),
+    linear-gradient(160deg, #022A3A 0%, #012C3C 52%, #01141D 100%);
+}
+.why-card {
+  background: linear-gradient(165deg, rgba(7,63,84,0.94), rgba(1,32,45,0.97));
+  border: 1px solid rgba(201,168,76,0.40);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.why-card:hover { border-color: rgba(232,201,106,0.85); box-shadow: 0 30px 66px rgba(0,0,0,0.52); }
+.why-title { color: #fff; }
+.why-desc { color: #B9CBD2; }
+
+/* ── Misión y visión: navy profundo ── */
+#mision-vision {
+  background:
+    radial-gradient(760px 440px at 88% 0%, rgba(201,168,76,0.18), transparent 62%),
+    linear-gradient(150deg, #01141D 0%, #012C3C 58%, #04384D 100%);
+  border-top: 1px solid rgba(201,168,76,0.40);
+  border-bottom: 1px solid rgba(201,168,76,0.40);
+}
+.mv-card {
+  background: linear-gradient(165deg, rgba(7,63,84,0.82), rgba(1,28,39,0.92));
+  border-color: rgba(201,168,76,0.45);
+  box-shadow: 0 24px 58px rgba(0,0,0,0.45);
+}
+
+/* ── FAQ: contraste claro ── */
+#faq {
+  background:
+    radial-gradient(820px 420px at 92% 0%, rgba(201,168,76,0.18), transparent 60%),
+    linear-gradient(180deg, #FFFFFF 0%, #F6EFD9 100%);
+}
+#faq .section-label { color: #8B6B20; }
+#faq .section-header h2 { color: #012C3C; }
+#faq .section-header p { color: #40565F; }
+.faq-item {
+  background: rgba(255,255,255,0.96);
+  border: 1px solid rgba(201,168,76,0.55);
+  box-shadow: 0 14px 36px rgba(1,44,60,0.14);
+}
+.faq-item.open { border-color: #C9A84C; box-shadow: 0 18px 42px rgba(201,168,76,0.28); }
+.faq-question { color: #012C3C; }
+.faq-item.open .faq-question { color: #8B6B20; }
+.faq-answer p { color: #40565F; }
+
+/* ── Contacto y formulario: oscuro, dorado ── */
+#contacto {
+  background:
+    radial-gradient(820px 520px at 88% 0%, rgba(201,168,76,0.20), transparent 62%),
+    linear-gradient(135deg, #01141D 0%, #012C3C 55%, #04384D 100%);
+  border-top: 2px solid #C9A84C;
+}
+.contact-info .section-label::after { margin-left: 0; }
+.contact-chip {
+  background: rgba(1,44,60,0.62);
+  border-color: rgba(201,168,76,0.42);
+  color: #E7F0F3;
+}
+.contact-chip:hover { background: rgba(10,74,99,0.75); border-color: rgba(232,201,106,0.8); }
+.contact-form-wrapper {
+  background: linear-gradient(165deg, rgba(7,63,84,0.88), rgba(1,28,39,0.95));
+  border: 1px solid rgba(232,201,106,0.60);
+  box-shadow: 0 28px 68px rgba(0,0,0,0.50), inset 0 1px 0 rgba(255,255,255,0.09);
+}
+.form-group label { color: #F2D98A; }
+.form-group input, .form-group select, .form-group textarea {
+  background: rgba(1,20,29,0.72);
+  border-color: rgba(201,168,76,0.42);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: #E8C96A;
+  background: rgba(1,28,39,0.92);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.28);
+}
+.btn-submit-form {
+  background: linear-gradient(135deg, #E8C96A 0%, #C9A84C 52%, #A8842F 100%);
+  border-color: rgba(255,231,160,0.8);
+  color: #012C3C;
+  box-shadow: 0 14px 36px rgba(201,168,76,0.36);
+}
+.btn-submit-form:hover {
+  background: linear-gradient(135deg, #F2D98A 0%, #D9B85C 55%, #B8934A 100%);
+  border-color: rgba(255,240,190,0.95);
+  color: #012C3C;
+}
+
+/* ── Footer y WhatsApp flotante ── */
+footer {
+  background: linear-gradient(180deg, #01141D, #010B11);
+  border-top: 1px solid rgba(201,168,76,0.55);
+}
+.footer-slogan, .footer-nav a { color: #B9CBD2; }
+.footer-copy { color: rgba(185,203,210,0.72); border-top-color: rgba(201,168,76,0.28); }
+.floating-wa {
+  background: linear-gradient(135deg, #2BE07A, #128C3A);
+  border-color: rgba(232,201,106,0.75);
+  color: #fff;
+  box-shadow: 0 16px 42px rgba(37,211,102,0.36), 0 0 0 1px rgba(201,168,76,0.35);
+}
+.floating-wa:hover { background: linear-gradient(135deg, #3CEC88, #159A44); }
+
+/* ── Móvil: contraste y botones a todo ancho ── */
+@media (max-width: 600px) {
+  .hero-title, #hero.hero--dark-bg .hero-title { font-size: clamp(2.55rem, 12vw, 3.4rem); }
+  .section-header h2 { font-size: clamp(1.9rem, 8vw, 2.5rem); }
+  .tours-banner-body { padding: 28px 22px 8px; }
+  .service-body { padding: 24px 22px 28px; }
+  .service-tag { margin-left: 22px; margin-right: 22px; }
+}
