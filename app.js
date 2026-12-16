@@ -1,7 +1,7 @@
 /**
  * ============================================================
  *  GRUPO SOLUCIONES ÉLITE — app.js
- *  Three.js 3D Drone · Mouse parallax · Scroll animations
+ *  Mini 5 Pro flotante · Mouse parallax · Scroll animations
  *  Counter · FAQ accordion · WhatsApp · Nav · Cursor glow
  * ============================================================
  */
@@ -161,12 +161,16 @@ function populateContent() {
   if (grid) {
     grid.innerHTML = d.servicios.map((s, i) => `
       <article class="service-card reveal-up" role="listitem" style="transition-delay:${i * 0.07}s">
-        <div class="service-icon">${ICONS[s.icono] || ''}</div>
-        <h3 class="service-title">${s.titulo}</h3>
-        <p class="service-desc">${s.descripcion}</p>
-        <ul class="service-features">
-          ${s.caracteristicas.map(f => `<li class="feature-item">${f}</li>`).join('')}
-        </ul>
+        ${s.imagen ? `<img class="service-photo" src="${s.imagen}" alt="${s.imagenAlt || ''}" loading="lazy" style="object-position:${s.imagenPosicion || 'center'}" />` : ''}
+        ${s.etiqueta ? `<span class="service-tag">${s.etiqueta}</span>` : ''}
+        <div class="service-body">
+          <div class="service-icon">${ICONS[s.icono] || ''}</div>
+          <h3 class="service-title">${s.titulo}</h3>
+          <p class="service-desc">${s.descripcion}</p>
+          <ul class="service-features">
+            ${s.caracteristicas.map(f => `<li class="feature-item">${f}</li>`).join('')}
+          </ul>
+        </div>
       </article>`).join('');
   }
 
@@ -453,269 +457,6 @@ function initFAQ() {
 }
 
 /* ============================================================
-   7. THREE.JS — 3D DRONE
-   ============================================================ */
-function initDrone() {
-  if (typeof THREE === 'undefined') {
-    console.warn('Three.js not loaded — 3D drone disabled');
-    return;
-  }
-
-  const canvas = $('#droneCanvas');
-  if (!canvas) return;
-
-  // ── Renderer ──────────────────────────────────────────────
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
-    alpha: true,
-    antialias: true,
-    powerPreference: 'high-performance',
-  });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping     = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.1;
-
-  // ── Scene & Camera ────────────────────────────────────────
-  const scene  = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 200);
-
-  // Position camera so drone appears in upper-right viewport area
-  camera.position.set(0, 0, 7);
-  camera.lookAt(0, 0, 0);
-
-  // ── Lighting ──────────────────────────────────────────────
-  const ambient = new THREE.AmbientLight(0xffffff, 0.55);
-  scene.add(ambient);
-
-  const sunLight = new THREE.DirectionalLight(0xfff8f0, 1.4);
-  sunLight.position.set(6, 10, 6);
-  scene.add(sunLight);
-
-  const fillLight = new THREE.DirectionalLight(0xd4e8ff, 0.5);
-  fillLight.position.set(-8, 3, -4);
-  scene.add(fillLight);
-
-  const goldLight = new THREE.PointLight(0xC9A84C, 3, 12);
-  goldLight.position.set(2, 3, 4);
-  scene.add(goldLight);
-
-  const rimLight = new THREE.PointLight(0x4B5320, 1.5, 10);
-  rimLight.position.set(-3, -2, -3);
-  scene.add(rimLight);
-
-  // ── Materials ─────────────────────────────────────────────
-  const matDark = new THREE.MeshStandardMaterial({
-    color: 0x1a1f2e, metalness: 0.88, roughness: 0.18,
-  });
-  const matGold = new THREE.MeshStandardMaterial({
-    color: 0xC9A84C, metalness: 0.95, roughness: 0.08,
-  });
-  const matGray = new THREE.MeshStandardMaterial({
-    color: 0x2e2e3a, metalness: 0.72, roughness: 0.28,
-  });
-  const matProp = new THREE.MeshStandardMaterial({
-    color: 0x0d0d12, metalness: 0.25, roughness: 0.55,
-    transparent: true, opacity: 0.86,
-  });
-  const matLens = new THREE.MeshPhysicalMaterial({
-    color: 0x5599dd, metalness: 0, roughness: 0,
-    transmission: 0.88, transparent: true, ior: 1.5,
-  });
-  const matLedGreen = new THREE.MeshStandardMaterial({
-    color: 0x00ff66, emissive: 0x00ff66, emissiveIntensity: 3,
-  });
-  const matLedRed = new THREE.MeshStandardMaterial({
-    color: 0xff2222, emissive: 0xff2222, emissiveIntensity: 3,
-  });
-
-  // ── Helper to build mesh ──────────────────────────────────
-  const mesh = (geo, mat, { x=0,y=0,z=0, rx=0,ry=0,rz=0, sx=1,sy=1,sz=1 } = {}) => {
-    const m = new THREE.Mesh(geo, mat);
-    m.position.set(x, y, z);
-    m.rotation.set(rx, ry, rz);
-    m.scale.set(sx, sy, sz);
-    return m;
-  };
-
-  // ── Build Drone ───────────────────────────────────────────
-  const droneGroup  = new THREE.Group();
-  const propGroups  = [];
-
-  // — Body —
-  droneGroup.add(mesh(new THREE.BoxGeometry(0.42, 0.14, 0.42), matDark));
-
-  // Top gold plate
-  droneGroup.add(mesh(new THREE.BoxGeometry(0.36, 0.036, 0.36), matGold, { y: 0.088 }));
-
-  // Top dome / sensor
-  droneGroup.add(mesh(new THREE.SphereGeometry(0.075, 20, 12, 0, Math.PI*2, 0, Math.PI/2), matGold, { y: 0.106 }));
-
-  // Battery pack
-  droneGroup.add(mesh(new THREE.BoxGeometry(0.24, 0.1, 0.30), matGray, { y: -0.12 }));
-
-  // Antennas
-  const antGeo = new THREE.CylinderGeometry(0.007, 0.007, 0.22, 6);
-  droneGroup.add(mesh(antGeo, matGold, { x:  0.09, y: 0.21, z: -0.11, rz:  0.22 }));
-  droneGroup.add(mesh(antGeo, matGold, { x: -0.09, y: 0.21, z: -0.11, rz: -0.22 }));
-
-  // — Arms & Props — at 45° / 135° / 225° / 315°
-  const ARM_LEN  = 0.62;
-  const ARM_ANG  = [Math.PI*0.25, Math.PI*0.75, Math.PI*1.25, Math.PI*1.75];
-  const UP_VEC   = new THREE.Vector3(0, 1, 0);
-
-  ARM_ANG.forEach((angle, i) => {
-    const cx = Math.cos(angle);
-    const cz = Math.sin(angle);
-
-    // Arm cylinder (Y-axis → rotated to XZ plane)
-    const armGeo = new THREE.CylinderGeometry(0.017, 0.017, ARM_LEN, 8);
-    const armMesh = new THREE.Mesh(armGeo, matDark);
-    armMesh.quaternion.setFromUnitVectors(UP_VEC, new THREE.Vector3(cx, 0, cz));
-    armMesh.position.set(cx * ARM_LEN * 0.5, 0, cz * ARM_LEN * 0.5);
-    droneGroup.add(armMesh);
-
-    // Motor housing (outer)
-    const tipX = cx * ARM_LEN;
-    const tipZ = cz * ARM_LEN;
-    droneGroup.add(mesh(new THREE.CylinderGeometry(0.062, 0.055, 0.07, 16), matGold, { x:tipX, y:0.038, z:tipZ }));
-    // Motor inner
-    droneGroup.add(mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.042, 16), matDark, { x:tipX, y:0.054, z:tipZ }));
-
-    // LEDs at arm tips
-    const ledMat = i < 2 ? matLedGreen : matLedRed;
-    droneGroup.add(mesh(new THREE.SphereGeometry(0.013, 8, 8), ledMat, { x:tipX, y:0.045, z:tipZ }));
-
-    // Propeller group
-    const pg = new THREE.Group();
-    pg.position.set(tipX, 0.10, tipZ);
-
-    // 2 blades
-    for (let b = 0; b < 2; b++) {
-      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.33, 0.009, 0.052), matProp);
-      blade.rotation.y = b * Math.PI;
-      blade.rotation.x = b % 2 === 0 ? 0.13 : -0.13;
-      pg.add(blade);
-    }
-
-    droneGroup.add(pg);
-    propGroups.push({ grp: pg, dir: i % 2 === 0 ? 1 : -1 });
-  });
-
-  // — Gimbal stem —
-  droneGroup.add(mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.16, 8), matDark, { y: -0.20 }));
-
-  // — Camera ball —
-  droneGroup.add(mesh(new THREE.SphereGeometry(0.068, 24, 24), matGray, { y: -0.285 }));
-
-  // — Lens —
-  const lensM = mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.052, 16), matLens, {
-    x: 0.042, y: -0.285, rz: Math.PI / 2,
-  });
-  droneGroup.add(lensM);
-
-  // — Landing legs —
-  const legPositions = [[-0.13,-0.13],[0.13,-0.13],[-0.13,0.13],[0.13,0.13]];
-  legPositions.forEach(([lx, lz]) => {
-    droneGroup.add(mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.26, 6), matDark, { x:lx, y:-0.24, z:lz }));
-    droneGroup.add(mesh(new THREE.SphereGeometry(0.02, 8, 8), matDark, { x:lx, y:-0.37, z:lz }));
-  });
-
-  // — Position drone: upper-right area so it doesn't cover text —
-  // In screen space: center-right, high up
-  droneGroup.position.set(0, 0.4, 0);
-  droneGroup.scale.setScalar(1.25);
-
-  scene.add(droneGroup);
-
-  // ── Mouse tracking ────────────────────────────────────────
-  let mouse   = { x: 0, y: 0 };
-  let smooth  = { x: 0, y: 0 };
-  let lastMouseY = 0;
-
-  const onMouseMove = e => {
-    // Normalize: -1 to 1
-    mouse.x =  (e.clientX / window.innerWidth  - 0.5) * 2;
-    mouse.y = -(e.clientY / window.innerHeight - 0.5) * 2;
-    lastMouseY = e.clientY;
-  };
-  window.addEventListener('mousemove', onMouseMove, { passive: true });
-
-  // En móvil no seguimos el touch — el dron se queda fijo
-  const isMobile = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-
-  // ── Clock & state ─────────────────────────────────────────
-  const clock = new THREE.Clock();
-  let   frameId = 0;
-
-  // ── Render loop ───────────────────────────────────────────
-  function animate() {
-    frameId = requestAnimationFrame(animate);
-    const t = clock.getElapsedTime();
-
-    // Smooth lerp mouse (solo desktop)
-    if (!isMobile) {
-      smooth.x = lerp(smooth.x, mouse.x, 0.045);
-      smooth.y = lerp(smooth.y, mouse.y, 0.045);
-    }
-
-    // Float: sine wave
-    const floatY = Math.sin(t * 0.75) * 0.12 + Math.cos(t * 0.38) * 0.05;
-
-    if (isMobile) {
-      // Móvil: dron fijo en esquina superior-derecha, flota suavemente
-      droneGroup.position.x = lerp(droneGroup.position.x,  0.55, 0.04);
-      droneGroup.position.y = lerp(droneGroup.position.y,  0.60 + floatY, 0.04);
-      droneGroup.position.z = lerp(droneGroup.position.z,  0, 0.04);
-      droneGroup.rotation.x = lerp(droneGroup.rotation.x,  0.08, 0.04);
-      droneGroup.rotation.y = lerp(droneGroup.rotation.y,  t * 0.04, 0.04);
-      droneGroup.rotation.z = lerp(droneGroup.rotation.z,  0, 0.04);
-    } else {
-      // Desktop: sigue al mouse
-      const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
-      const halfW = halfH * camera.aspect;
-      const targetX = smooth.x * halfW * 0.82;
-      const targetYPos = smooth.y * halfH * 0.82 + 0.99 + floatY;
-      droneGroup.position.x = lerp(droneGroup.position.x, targetX, 0.08);
-      droneGroup.position.y = lerp(droneGroup.position.y, targetYPos, 0.08);
-      droneGroup.position.z = lerp(droneGroup.position.z, smooth.x * 0.15, 0.06);
-      // Tilt con el mouse
-      droneGroup.rotation.x = lerp(droneGroup.rotation.x,  smooth.y * 0.22, 0.06);
-      droneGroup.rotation.y = lerp(droneGroup.rotation.y, -smooth.x * 0.30 + t * 0.04, 0.06);
-      droneGroup.rotation.z = lerp(droneGroup.rotation.z, -smooth.x * 0.10, 0.06);
-    }
-
-    // Spin propellers (speed varies with mouse movement)
-    const speed = 0.30 + Math.abs(smooth.x) * 0.15;
-    propGroups.forEach(({ grp, dir }) => {
-      grp.rotation.y += speed * dir;
-    });
-
-    // Gold light pulse
-    goldLight.intensity = 2.2 + Math.sin(t * 1.8) * 0.8;
-
-    // Rim light follow
-    rimLight.position.x = -smooth.x * 4;
-
-    renderer.render(scene, camera);
-  }
-
-  animate();
-
-  // ── Resize ────────────────────────────────────────────────
-  window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  }, { passive: true });
-
-  // Canvas siempre visible — el dron sigue al cursor en toda la página
-  canvas.style.opacity = '1';
-  canvas.style.pointerEvents = 'none';
-}
-
-/* ============================================================
    8. PARALLAX — subtle background on scroll
    ============================================================ */
 function initParallax() {
@@ -941,144 +682,112 @@ function initHeroTheme() {
 }
 
 /* ============================================================
-   15. DRONE MODEL-VIEWER — mouse tracking en desktop + hélices
+   15. MINI 5 PRO FLOTANTE — equipo propio de GSE
+   Teléfono: acompaña al bajar (scroll), achicándose a un costado.
+   Computadora (puntero fino): reemplaza al mouse siguiendo el
+   puntero, sin bloquear clics (pointer-events: none en CSS).
+   prefers-reduced-motion: queda fijo, sin animación ni ocultar cursor.
    ============================================================ */
 function initDroneModelViewer() {
-  const viewer = document.getElementById('droneModel');
-  const wrap   = document.getElementById('heroDroneFloat');
-  if (!viewer || !wrap) return;
+  const img  = document.getElementById('droneImg');
+  const wrap = document.getElementById('heroDroneFloat');
+  if (!img || !wrap) return;
+  if (typeof GSE !== 'undefined' && GSE.droneImage) img.src = GSE.droneImage;
 
-  // Asignar el modelo desde data.js (cambia GSE.drone3DModel para cambiar el archivo)
-  if (typeof GSE !== 'undefined' && GSE.drone3DModel) {
-    viewer.setAttribute('src', GSE.drone3DModel);
-  }
-
-  // Hélices: activar animaciones cuando cargue el modelo
-  const startAnims = () => {
-    const anims = viewer.availableAnimations;
-    if (anims && anims.length > 0) {
-      const propAnim = anims.find(a => /prop|rotor|spin|helix/i.test(a)) || anims[0];
-      viewer.animationName = propAnim;
-      viewer.play({ repetitions: Infinity });
-    }
-  };
-  if (viewer.loaded) startAnims();
-  else viewer.addEventListener('load', startAnims, { once: true });
-
-  const isMobile = window.matchMedia('(hover:none) and (pointer:coarse)').matches;
-  if (isMobile) {
-    // Móvil: esquina fija, solo rotación 360° continua
-    initDroneFixedSpin(viewer, wrap);
-    return;
-  }
-
-  const followMouse = typeof GSE !== 'undefined' ? GSE.droneFollowsMouse !== false : true;
-  if (followMouse) {
-    initDroneMouseTrack(viewer, wrap);
-  } else {
-    initDroneFixedSpin(viewer, wrap);
-  }
+  const reduced     = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if (reduced) { initDroneFixedSpin(img, wrap); return; }
+  if (finePointer) initDroneMouseTrack(img, wrap);
+  else initDroneScrollFollow(img, wrap);
 }
 
-function initDroneMouseTrack(viewer, wrap) {
-  const W = wrap.offsetWidth  || 300;
-  const H = wrap.offsetHeight || 300;
+/* Posición de reposo (hero / costado) según scroll: 0 = hero, 1 = acompaña */
+function droneDock(img, wrap, t, scrollVel) {
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const mobile = vw < 700;
+  const trigger = Math.max(260, vh * 0.72);
+  const p = Math.min(Math.max(window.scrollY / trigger, 0), 1);
+  const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+  const startW = mobile ? Math.min(vw * 0.46, 185) : Math.min(vw * 0.34, 430);
+  const dockW  = mobile ? 118 : 196;
+  const w = lerp(startW, dockW, e);
+  let x = lerp(vw - startW - (mobile ? 10 : vw * 0.045), vw - dockW - (mobile ? 16 : 28), e);
+  let y = lerp(vh * (mobile ? 0.13 : 0.24), vh * 0.60, e);
+  if (e >= 1) { y += Math.sin(window.scrollY * 0.004) * 16; x += Math.sin(window.scrollY * 0.0022) * 5; }
+  y += Math.sin(t * 0.0016) * (e < 1 ? 7 : 5);
+  const tilt = Math.max(-11, Math.min(11, scrollVel * 0.32)) + Math.sin(t * 0.0013) * 1.6;
+  return { x, y, w, tilt };
+}
 
-  // Posición inicial: derecha-centro de la pantalla
-  let tX = window.innerWidth  * 0.72;
-  let tY = window.innerHeight * 0.30;
-  let cX = tX, cY = tY;
+function placeDrone(img, wrap, x, y, w, tilt) {
+  wrap.style.left = '0px';
+  wrap.style.top = '0px';
+  wrap.style.right = 'auto';
+  wrap.style.width = w + 'px';
+  wrap.style.transform = `translate(${x}px, ${y}px) rotate(${tilt}deg)`;
+}
 
-  // Ángulos de cámara
-  let tTheta = 0, tPhi = 75;
-  let cTheta = 0, cPhi = 75;
-
-  // Giro 360° continuo — acumulador que nunca para
-  let autoSpin   = 0;    // ángulo acumulado (crece sin límite)
-  let mouseOffsetTheta = 0, targetMouseOffset = 0;
-  let idlePhi = 75;
-  let mouseActive = false;
-  let mouseIdleTimer = null;
-  let lastFrame = performance.now();
+/* Computadora: el Mini 5 Pro reemplaza al mouse */
+function initDroneMouseTrack(img, wrap) {
+  const mouse = { x: 0, y: 0, sx: 0, sy: 0, active: false };
+  let follow = 0, mouseVelX = 0, lastSx = 0;
+  let lastY = window.scrollY, scrollVel = 0;
 
   window.addEventListener('mousemove', e => {
-    mouseActive = true;
-    clearTimeout(mouseIdleTimer);
-    mouseIdleTimer = setTimeout(() => { mouseActive = false; }, 2000);
-
-    tX = e.clientX - W * 0.08;
-    tY = e.clientY - H * 1.05;
-
-    const nx =  (e.clientX / window.innerWidth  - 0.5) * 2;
-    const ny = -(e.clientY / window.innerHeight - 0.5) * 2;
-    // Offset del mouse encima del giro base (±180° extra)
-    targetMouseOffset = nx * 180;
-    tPhi = 75 - ny * 55;  // ±55° vertical
+    if (!mouse.active) { mouse.sx = e.clientX; mouse.sy = e.clientY; lastSx = e.clientX; }
+    mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
+    document.documentElement.classList.add('drone-cursor');
   }, { passive: true });
 
-  document.addEventListener('mouseleave', () => {
-    mouseActive = false;
-    tX = window.innerWidth  * 0.80;
-    tY = window.innerHeight * 0.30;
-    targetMouseOffset = 0;
-    tPhi = 75;
-  });
+  const release = () => {
+    mouse.active = false;
+    document.documentElement.classList.remove('drone-cursor');
+  };
+  document.addEventListener('mouseleave', release);
+  window.addEventListener('blur', release);
 
-  wrap.style.right     = 'auto';
-  wrap.style.top       = 'auto';
-  wrap.style.transform = 'none';
+  (function frame(t) {
+    requestAnimationFrame(frame);
+    scrollVel = lerp(scrollVel, window.scrollY - lastY, 0.14);
+    lastY = window.scrollY;
+    const dock = droneDock(img, wrap, t, scrollVel);
+    let { x, y, w, tilt } = dock;
 
-  (function animDrone() {
-    requestAnimationFrame(animDrone);
-    const now  = performance.now();
-    const dt   = Math.min((now - lastFrame) / 1000, 0.05); // segundos, máx 50ms
-    lastFrame  = now;
-    const t    = now / 1000;
-
-    // Giro base continuo: 40°/s = vuelta completa en 9 s
-    autoSpin += dt * 40;
-
-    // Suavizar el offset del mouse
-    mouseOffsetTheta = lerp(mouseOffsetTheta, mouseActive ? targetMouseOffset : 0, 0.06);
-
-    // Phi: oscila ±12° sobre la posición del mouse para dar sensación de vuelo
-    const targetPhi = (mouseActive ? tPhi : 75) + Math.sin(t * 0.9) * 12;
-
-    cX = lerp(cX, tX, 0.08);
-    cY = lerp(cY, tY, 0.08);
-    cPhi = lerp(cPhi, targetPhi, 0.05);
-
-    const finalTheta = autoSpin + mouseOffsetTheta;
-
-    wrap.style.left = `${cX}px`;
-    wrap.style.top  = `${cY}px`;
-    viewer.cameraOrbit = `${finalTheta.toFixed(2)}deg ${cPhi.toFixed(2)}deg 105%`;
-  })();
+    follow = lerp(follow, mouse.active ? 1 : 0, 0.055);
+    if (follow > 0.001) {
+      mouse.sx = lerp(mouse.sx, mouse.x, 0.2);
+      mouse.sy = lerp(mouse.sy, mouse.y, 0.2);
+      mouseVelX = lerp(mouseVelX, mouse.sx - lastSx, 0.25);
+      lastSx = mouse.sx;
+      const fe = follow * follow * (3 - 2 * follow);
+      const curW = 112, curH = curW * 318 / 1000;
+      x = lerp(x, mouse.sx - curW / 2, fe);
+      y = lerp(y, mouse.sy - curH / 2 + Math.sin(t * 0.004) * 2.5, fe);
+      w = lerp(w, curW, fe);
+      tilt = tilt * (1 - follow) + Math.max(-11, Math.min(11, mouseVelX * 0.55)) * follow;
+    }
+    placeDrone(img, wrap, x, y, w, tilt);
+  })(performance.now());
 }
 
-// Modo fijo: esquina superior derecha, rota 360°, sigue el scroll
-function initDroneFixedSpin(viewer, wrap) {
-  let autoSpin = 0;
-  let lastFrame = performance.now();
+/* Teléfono: acompaña al bajar, flotando e inclinándose con el scroll */
+function initDroneScrollFollow(img, wrap) {
+  let lastY = window.scrollY, scrollVel = 0;
+  (function frame(t) {
+    requestAnimationFrame(frame);
+    scrollVel = lerp(scrollVel, window.scrollY - lastY, 0.14);
+    lastY = window.scrollY;
+    const d = droneDock(img, wrap, t, scrollVel);
+    placeDrone(img, wrap, d.x, d.y, d.w, d.tilt);
+  })(performance.now());
+}
 
-  // Desactivar posicionamiento JS — dejar que CSS (fixed top-right) lo posicione
-  wrap.style.left      = 'auto';
-  wrap.style.top       = 'auto';
-  wrap.style.right     = 'clamp(16px, 4vw, 60px)';
-  wrap.style.top       = '2%';
-
-  (function animFixed() {
-    requestAnimationFrame(animFixed);
-    const now = performance.now();
-    const dt  = Math.min((now - lastFrame) / 1000, 0.05);
-    lastFrame = now;
-    const t   = now / 1000;
-
-    autoSpin += dt * 40; // 40°/s = vuelta completa cada ~9 s
-    const phi = 75 + Math.sin(t * 0.7) * 15; // flotación vertical ±15°
-
-    viewer.cameraOrbit = `${autoSpin.toFixed(2)}deg ${phi.toFixed(2)}deg 105%`;
-  })();
+/* Sin movimiento: fijo a un costado */
+function initDroneFixedSpin(img, wrap) {
+  const mobile = window.innerWidth < 700;
+  const w = mobile ? 118 : 196;
+  placeDrone(img, wrap, window.innerWidth - w - (mobile ? 16 : 28),
+             window.innerHeight * 0.60, w, 0);
 }
 
 /* ============================================================
@@ -1118,7 +827,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 11. Contact form (Netlify AJAX)
   initContactForm();
 
-  // 12. Drone 3D — model-viewer con mouse tracking y hélices
+  // 12. Mini 5 Pro flotante — scroll en teléfono, mouse en computadora
   initDroneModelViewer();
 
   // 13. Hero theme — texto claro si hay video de fondo

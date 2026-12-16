@@ -15,21 +15,15 @@ const GSE = {
   //   (sin barra al final)
   siteUrl: "https://www.solucioneselite.com",
 
-  /* ── MODELO 3D DEL DRON ──────────────────────────────────── */
-  // Cambia el nombre del archivo .glb que quieras mostrar:
-  //   Sin color (gris/metal): "dji_mavic_air_drone.glb"
-  //   Con color:              "dji_mavic_air_-_arctic_white.glb"
-  drone3DModel: "dji_mavic_air_-_arctic_white.glb",
-
-  // true  → el dron sigue al mouse por toda la pantalla
-  // false → el dron se queda fijo en la esquina superior derecha
-  //          (sigue rotando 360° y sigue el scroll de la página)
-  droneFollowsMouse: false,
+  /* ── DRON FLOTANTE ───────────────────────────────────────── */
+  // DJI Mini 5 Pro (equipo propio de GSE): en teléfono acompaña al
+  // bajar por la página; en computadora reemplaza al mouse.
+  droneImage: "img/mini-5-pro.png",
   /* ── EMPRESA ─────────────────────────────────────────── */
   empresa: {
     nombre:            "Grupo Soluciones Élite",
     slogan:            "Nos elevamos juntos",
-    descripcion:       "Líderes en soluciones de drones para agricultura, bienes raíces, inspección de infraestructura y más. Tecnología de punta para elevar tu negocio a nuevas alturas.",
+    descripcion:       "Primera y única empresa de limpieza con drones en Honduras: limpieza de fachadas y techos, paneles solares, inspección, fumigación y Tours 360, con piloto RPAS certificado conforme a la normativa de la AHAC.",
     whatsapp:          "+50489775763",          // ← EDITAR: número con código de país
     whatsappMensaje:   "Hola! Me interesa conocer más sobre sus servicios de drones. ¿Me pueden dar información?",
     email:             "ventas@solucioneselite.com",  // ← EDITAR
@@ -44,8 +38,8 @@ const GSE = {
   
   /* ── COLORES (deben coincidir con style.css) ─────────── */
   colores: {
-    principal:  "#0D2F3F",
-    secundario: "#4B5320",
+    principal:  "#012C3C",
+    secundario: "#0A4A63",
     acento:     "#C9A84C",
     blanco:     "#FFFFFF",
     gris:       "#A8A8A8",
@@ -56,7 +50,7 @@ const GSE = {
     badge:          "Pioneros en Honduras -Tecnología de Punta en Drones",
     titulo:         "Soluciones Aéreas de",
     tituloDestacado:"Alta Precisión",
-    subtitulo:      "Transformamos industrias con drones de última generación. Agricultura, bienes raíces, inspección y mapeo con resultados comprobados.",
+    subtitulo:      "Limpiamos e inspeccionamos fachadas, techos y paneles solares con drones profesionales, sin andamios y sin poner en riesgo a tu personal. Operamos conforme a la normativa de la AHAC.",
     botonPrimario:  "Contáctanos por WhatsApp",
     botonSecundario:"Ver Servicios",
   },
@@ -66,17 +60,24 @@ const GSE = {
 servicios: [
   {
     icono:          "building",
-    titulo:         "Limpieza de Fachadas de Edificios",
+    imagen:         "img/matrice-fachada.jpg",
+    imagenAlt:      "Matrice de GSE lavando con chorro a presión la cornisa de una fachada",
+    imagenPosicion: "center 32%",
+    titulo:         "Limpieza de Fachadas y Techos",
     descripcion:    "Utilizamos drones de alta presión diseñados para la limpieza de cristales y fachadas en altura, eliminando la necesidad de andamios y reduciendo significativamente los tiempos de ejecución.",
     caracteristicas:[
       "Limpieza sin andamios",
       "Alta presión controlada",
       "Reducción de tiempo hasta 50%",
-      "Seguridad total para personal y transeúntes"
+      "Seguridad para personal y transeúntes"
     ],
   },
   {
     icono:          "sun",
+    imagen:         "img/matrice-paneles-solares-2.jpg",
+    imagenAlt:      "DJI Matrice M400 lavando una fila de paneles solares con lanza negra, boquilla de punta naranja y manguera negra suspendida",
+    imagenPosicion: "55% 30%",
+    etiqueta:       "Imagen referencial · equipo GSE",
     titulo:         "Limpieza de Paneles Solares",
     descripcion:    "Nuestros drones aplican soluciones de limpieza de forma uniforme y delicada, eliminando polvo y suciedad sin riesgo de dañar las celdas solares.",
     caracteristicas:[
@@ -88,7 +89,10 @@ servicios: [
   },
   {
     icono:          "inspect",
-    titulo:         "Inspección de Fachadas",
+    imagen:         "img/control-dji-operacion.jpg",
+    imagenAlt:      "Control DJI de GSE en operación, mostrando el techo en vivo durante el vuelo",
+    imagenPosicion: "center 42%",
+    titulo:         "Inspección de Fachadas y Techos",
     descripcion:    "Detectamos patologías estructurales mediante cámaras de alta resolución y sensores térmicos, permitiendo mantenimiento preventivo sin infraestructura pesada.",
     caracteristicas:[
       "Cámaras de alta resolución",
@@ -99,8 +103,12 @@ servicios: [
   },
   {
     icono:          "drone",
+    imagen:         "img/agras-t55-fumigacion.jpg",
+    imagenAlt:      "Foto publicitaria de DJI: Agras T55 fumigando un cultivo",
+    imagenPosicion: "center 46%",
+    etiqueta:       "Equipo a incorporar · DJI Agras T55",
     titulo:         "Fumigación con Drones",
-    descripcion:    "Ofrecemos fumigación agrícola, cubriendo grandes extensiones de forma rápida, precisa y eficiente.",
+    descripcion:    "Fumigación agrícola de grandes extensiones de forma rápida, precisa y eficiente, con distribución homogénea del producto. Servicio en incorporación con el DJI Agras T55.",
     caracteristicas:[
       "Tecnología ULV",
       "Cobertura de grandes áreas",
@@ -119,13 +127,13 @@ servicios: [
     },
     {
       icono:       "rocket",
-      titulo:      "Tecnología DJI Profesional",
-      descripcion: "Trabajamos con drones de alto rendimiento como DJI Matrice M400, DJI Mini 5 Pro y DJI Agras T100, seleccionados para garantizar precisión, seguridad y resultados superiores en cada proyecto.",
+      titulo:      "Equipo Profesional Propio",
+      descripcion: "Trabajamos con el DJI Matrice M400 para limpieza e inspección industrial y el DJI Mini 5 Pro para inspección, fotografía aérea y Tours 360.",
     },
     {
       icono:       "lightning",
       titulo:      "Respuesta Rápida",
-      descripcion: "Disponibilidad para proyectos urgentes. Movilización en 24 h y respuesta a cotizaciones en menos de 2 horas.",
+      descripcion: "Disponibilidad para proyectos urgentes, movilización en 24 horas y respuesta a cotizaciones en menos de 24 horas.",
     },
   ],
 
@@ -147,7 +155,7 @@ servicios: [
 preguntas: [
   {
     pregunta: "¿Qué tipos de drones utilizan?",
-    respuesta: "Operamos con drones de última generación como DJI Matrice M400, DJI Mini 5 Pro y DJI Agras T100, equipados para tareas de limpieza, inspección y fumigación con alta precisión y eficiencia.",
+    respuesta: "Trabajamos con el DJI Matrice M400 para limpieza e inspección industrial y el DJI Mini 5 Pro para inspección, fotografía aérea y Tours 360. La fumigación se incorporará con el DJI Agras T55.",
   },
   {
     pregunta: "¿Gestionan los permisos de vuelo?",
@@ -167,11 +175,11 @@ preguntas: [
   },
   {
     pregunta: "¿Cómo solicito una cotización?",
-    respuesta: "Puedes contactarnos por WhatsApp, teléfono o correo electrónico. Te responderemos con una propuesta personalizada en el menor tiempo posible.",
+    respuesta: "Puedes contactarnos por WhatsApp, teléfono o correo electrónico. Te responderemos con una propuesta personalizada en menos de 24 horas.",
   },
   {
     pregunta: "¿Cuentan con seguros o respaldo en sus operaciones?",
-    respuesta: "Estamos capacitados para cubrir daños a terceros y operamos bajo estrictos estándares de seguridad para garantizar la protección en cada servicio.",
+    respuesta: "Operamos conforme a la normativa de la AHAC, con piloto RPAS certificado, análisis de riesgo del sitio y estrictos estándares de seguridad en cada operación. Antes de cada proyecto revisamos contigo las condiciones y responsabilidades del servicio.",
   },
   {
     pregunta: "¿Los pilotos están certificados?",

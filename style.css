@@ -5,15 +5,15 @@
 
 /* ── Custom Properties ─────────────────────────────────── */
 :root {
-  --c-navy:    #0D2F3F;
-  --c-olive:   #4B5320;
+  --c-navy:    #012C3C;
+  --c-olive:   #0A4A63; /* azul de apoyo (antes olivo) */
   --c-gold:    #C9A84C;
   --c-gray:    #A8A8A8;
   --c-white:   #FFFFFF;
   --c-bg:      #FAFAFA;
   --c-text:    #1a1a2e;
   --c-muted:   #6b7280;
-  --c-border:  rgba(13,47,63,0.1);
+  --c-border:  rgba(1,44,60,0.1);
 
   --r-sm:  8px;
   --r-md:  16px;
@@ -21,13 +21,13 @@
   --r-xl:  40px;
   --r-pill:999px;
 
-  --shadow-sm:  0 2px 8px rgba(13,47,63,0.06);
-  --shadow-md:  0 8px 32px rgba(13,47,63,0.10);
-  --shadow-lg:  0 24px 64px rgba(13,47,63,0.14);
+  --shadow-sm:  0 2px 8px rgba(1,44,60,0.06);
+  --shadow-md:  0 8px 32px rgba(1,44,60,0.10);
+  --shadow-lg:  0 24px 64px rgba(1,44,60,0.14);
 
   --glass-bg:       rgba(255,255,255,0.55);
   --glass-border:   rgba(255,255,255,0.7);
-  --glass-shadow:   0 8px 32px rgba(13,47,63,0.08), inset 0 1px 0 rgba(255,255,255,0.8), inset 0 -1px 0 rgba(0,0,0,0.04);
+  --glass-shadow:   0 8px 32px rgba(1,44,60,0.08), inset 0 1px 0 rgba(255,255,255,0.8), inset 0 -1px 0 rgba(0,0,0,0.04);
   --glass-blur:     blur(20px) saturate(180%);
 
   --ease-spring: cubic-bezier(0.34,1.56,0.64,1);
@@ -80,21 +80,6 @@ ul { list-style: none; }
   transition: opacity .3s;
 }
 
-/* ── Three.js Canvas ────────────────────────────────────── */
-#droneCanvas {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  pointer-events: none;
-  z-index: 15;
-  transition: opacity .4s ease;
-}
-
-/* ── Three.js Canvas — deshabilitado, reemplazado por imagen ── */
-#droneCanvas {
-  display: none;
-}
-
 /* ── Hero: video fondo completo ─────────────────────────── */
 .hero-bg-video {
   position: absolute;
@@ -118,42 +103,26 @@ ul { list-style: none; }
   pointer-events: none;
 }
 
-/* Drone 3D — sigue el mouse en desktop, fijo en móvil */
+/* Mini 5 Pro flotante — teléfono: acompaña al bajar; computadora:
+   reemplaza al mouse. JS posiciona con transform; nunca bloquea clics */
 .drone-fixed-wrap {
   position: fixed;
-  /* Posición inicial — JS la sobrescribe en desktop */
-  right: clamp(16px, 4vw, 60px);
-  top: 20%;
-  width: clamp(220px, 22vw, 380px);
-  aspect-ratio: 1 / 1;
-  z-index: 50;
+  left: 0;
+  top: 0;
+  width: 196px;
+  z-index: 90;
   pointer-events: none;
-  filter: drop-shadow(0 20px 50px rgba(0,0,0,0.35));
-  /* JS usa transform para mover, así que reseteamos right/top via JS */
+  filter: drop-shadow(0 18px 18px rgba(0,0,0,0.4)) drop-shadow(0 0 14px rgba(201,168,76,0.35));
   will-change: transform;
 }
+.drone-mini-img { width: 100%; height: auto; pointer-events: none; }
 
-.drone-model-viewer {
-  width: 100%;
-  height: 100%;
-  background: transparent;
-  --progress-bar-color: transparent;
-  --progress-mask: transparent;
-  pointer-events: none;
-}
+/* En computadora el Mini 5 Pro reemplaza al cursor (solo puntero fino,
+   activado desde JS al mover el mouse) */
+html.drone-cursor, html.drone-cursor * { cursor: none !important; }
 
-.drone-model-viewer::part(default-ar-button)    { display: none; }
-.drone-model-viewer::part(default-progress-bar) { display: none; }
-
-/* Móvil: fijo en esquina superior derecha, pequeño para no interferir */
-@media (max-width: 900px) {
-  .drone-fixed-wrap {
-    right: 8px;
-    top: 68px;
-    width: clamp(100px, 38vw, 160px);
-    opacity: 0.85;
-    /* JS no toca el posicionamiento en móvil */
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 /* ── Container ──────────────────────────────────────────── */
@@ -205,7 +174,7 @@ ul { list-style: none; }
 .glass-btn:hover {
   transform: translateY(-3px) scale(1.03);
   box-shadow:
-    0 16px 48px rgba(13,47,63,0.15),
+    0 16px 48px rgba(1,44,60,0.15),
     inset 0 1px 0 rgba(255,255,255,0.9),
     inset 0 -1px 0 rgba(0,0,0,0.04);
   background: rgba(255,255,255,0.72);
@@ -253,12 +222,12 @@ ul { list-style: none; }
 }
 
 .btn-secondary {
-  background: rgba(13,47,63,0.07);
-  border-color: rgba(13,47,63,0.18);
+  background: rgba(1,44,60,0.07);
+  border-color: rgba(1,44,60,0.18);
   color: var(--c-navy);
 }
 .btn-secondary:hover {
-  background: rgba(13,47,63,0.12);
+  background: rgba(1,44,60,0.12);
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -276,7 +245,7 @@ ul { list-style: none; }
   background: rgba(255,255,255,0.78);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  box-shadow: 0 1px 0 rgba(13,47,63,0.08), 0 4px 24px rgba(13,47,63,0.06);
+  box-shadow: 0 1px 0 rgba(1,44,60,0.08), 0 4px 24px rgba(1,44,60,0.06);
 }
 
 .nav-container {
@@ -325,7 +294,7 @@ ul { list-style: none; }
   opacity: 0.8;
 }
 .nav-link:hover {
-  background: rgba(13,47,63,0.07);
+  background: rgba(1,44,60,0.07);
   opacity: 1;
 }
 
@@ -437,14 +406,14 @@ ul { list-style: none; }
 .orb-2 {
   width: clamp(200px,30vw,400px);
   height: clamp(200px,30vw,400px);
-  background: radial-gradient(circle, rgba(13,47,63,0.2) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(1,44,60,0.2) 0%, transparent 70%);
   bottom: 10%; left: -8%;
   animation-delay: -3s;
 }
 .orb-3 {
   width: clamp(150px,20vw,280px);
   height: clamp(150px,20vw,280px);
-  background: radial-gradient(circle, rgba(75,83,32,0.25) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(10,74,99,0.25) 0%, transparent 70%);
   top: 50%; left: 40%;
   animation-delay: -6s;
 }
@@ -648,7 +617,7 @@ section {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: 1fr 1fr;
   gap: 24px;
 }
 
@@ -659,11 +628,40 @@ section {
   border: 1.5px solid var(--glass-border);
   border-radius: var(--r-lg);
   box-shadow: var(--glass-shadow);
-  padding: 32px 28px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
   transition: transform .4s var(--ease-spring), box-shadow .4s var(--ease-out);
   cursor: default;
   position: relative;
   overflow: hidden;
+}
+
+.service-photo {
+  height: 300px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.service-tag {
+  align-self: flex-start;
+  margin: 18px 28px 0;
+  background: #fdf6dd;
+  color: #7a5f08;
+  border: 1px solid #eed98a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--r-pill);
+  padding: 5px 12px;
+}
+
+.service-body { padding: 26px 28px 30px; }
+
+@media (max-width: 760px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .service-photo { height: 260px; }
 }
 
 .service-card::before {
@@ -680,7 +678,7 @@ section {
 
 .service-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 32px 64px rgba(13,47,63,0.15), inset 0 1px 0 rgba(255,255,255,0.9);
+  box-shadow: 0 32px 64px rgba(1,44,60,0.15), inset 0 1px 0 rgba(255,255,255,0.9);
 }
 
 .service-icon {
@@ -738,7 +736,7 @@ section {
    WHY US
    ══════════════════════════════════════════════════════ */
 #nosotros {
-  background: linear-gradient(160deg, #f0f4f8 0%, var(--c-bg) 60%, #e8ede5 100%);
+  background: linear-gradient(160deg, #f0f4f8 0%, var(--c-bg) 60%, #e6eef2 100%);
 }
 
 .why-grid {
@@ -761,7 +759,7 @@ section {
 }
 .why-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 24px 56px rgba(13,47,63,0.13);
+  box-shadow: 0 24px 56px rgba(1,44,60,0.13);
 }
 
 .why-icon {
@@ -1335,4 +1333,72 @@ footer {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   TOURS 360 — banner bajo servicios
+   ══════════════════════════════════════════════════════════ */
+.tours-banner {
+  margin-top: 24px;
+  background: linear-gradient(100deg, #011c27, var(--c-navy) 55%, #06506b);
+  color: #fff;
+  border-radius: var(--r-lg);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  overflow: hidden;
+}
+.tours-banner-body { padding: 34px 36px; }
+.tours-banner h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.75rem;
+  margin-bottom: 10px;
+}
+.tours-banner p { color: #cfe0e7; line-height: 1.65; max-width: 480px; }
+.tours-banner img {
+  width: min(380px, 88%);
+  margin: 18px auto;
+  filter: drop-shadow(0 22px 22px rgba(0,0,0,0.45));
+}
+@media (max-width: 760px) {
+  .tours-banner { grid-template-columns: 1fr; }
+  .tours-banner-body { padding: 28px 24px 6px; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   TRABAJO REAL — galería de fotos exactas de GSE
+   ══════════════════════════════════════════════════════════ */
+#trabajo-real { background: #fff; }
+.real-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.real-gallery figure {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  background: var(--c-navy);
+}
+.real-gallery img { height: 380px; width: 100%; object-fit: cover; }
+.real-gallery figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 34px 16px 14px;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: linear-gradient(transparent, rgba(1,28,39,0.88));
+}
+.real-gallery figcaption small {
+  display: block;
+  font-weight: 400;
+  color: #c4d6de;
+  margin-top: 2px;
+}
+@media (max-width: 760px) {
+  .real-gallery { grid-template-columns: 1fr; }
+  .real-gallery img { height: 320px; }
 }

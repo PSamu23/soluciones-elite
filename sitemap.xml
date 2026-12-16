@@ -8,7 +8,7 @@
   <!-- Página principal -->
   <url>
     <loc>https://www.solucioneselite.com/</loc>
-    <lastmod>2026-04-27</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -16,7 +16,15 @@
   <!-- Sección Servicios -->
   <url>
     <loc>https://www.solucioneselite.com/#servicios</loc>
-    <lastmod>2026-04-27</lastmod>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Sección Trabajo real -->
+  <url>
+    <loc>https://www.solucioneselite.com/#trabajo-real</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -24,7 +32,7 @@
   <!-- Sección Nosotros -->
   <url>
     <loc>https://www.solucioneselite.com/#nosotros</loc>
-    <lastmod>2026-04-27</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -32,7 +40,7 @@
   <!-- Sección Misión y Visión -->
   <url>
     <loc>https://www.solucioneselite.com/#mision-vision</loc>
-    <lastmod>2026-04-27</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -40,7 +48,7 @@
   <!-- Sección FAQ -->
   <url>
     <loc>https://www.solucioneselite.com/#faq</loc>
-    <lastmod>2026-04-27</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -48,7 +56,7 @@
   <!-- Sección Contacto -->
   <url>
     <loc>https://www.solucioneselite.com/#contacto</loc>
-    <lastmod>2026-04-27</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

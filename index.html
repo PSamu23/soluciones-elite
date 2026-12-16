@@ -5,9 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Grupo Soluciones Élite — Servicios de Drones en Honduras</title>
-  <meta name="description" content="Servicios profesionales de drones en Honduras: limpieza de fachadas, paneles solares, inspección y fumigación. Pilotos certificados ARPAS. Cotiza gratis." />
+  <meta name="description" content="Servicios profesionales de drones en Honduras: limpieza de fachadas y techos, paneles solares, inspección, fumigación y Tours 360. Piloto RPAS certificado conforme a la normativa de la AHAC. Cotización sin costo." />
   <meta name="keywords" content="drones Honduras, servicios drones San Pedro Sula, fumigación con drones, limpieza fachadas drones, inspección infraestructura drones, drones agricultura Honduras, Grupo Soluciones Élite" />
-  <meta name="theme-color" content="#0D2F3F" />
+  <meta name="theme-color" content="#012C3C" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Grupo Soluciones Élite" />
   <!-- canonical + og:url + og:image + JSON-LD los inyecta initSEO() desde data.js -->
@@ -18,7 +18,7 @@
 
   <!-- Open Graph (Facebook / WhatsApp preview) -->
   <meta property="og:title" content="Grupo Soluciones Élite — Servicios de Drones en Honduras" />
-  <meta property="og:description" content="Limpieza de fachadas, paneles solares, inspección y fumigación con drones. Pilotos certificados ARPAS. San Pedro Sula, Honduras." />
+  <meta property="og:description" content="Limpieza de fachadas y techos, paneles solares, inspección, fumigación y Tours 360 con drones. Piloto RPAS certificado. San Pedro Sula, Honduras." />
   <meta property="og:type" content="website" />
   <!-- og:url y og:image los pone initSEO() desde GSE.siteUrl -->
   <meta property="og:locale" content="es_HN" />
@@ -27,7 +27,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Grupo Soluciones Élite — Servicios de Drones en Honduras" />
-  <meta name="twitter:description" content="Limpieza de fachadas, paneles solares, inspección y fumigación con drones. Pilotos certificados ARPAS." />
+  <meta name="twitter:description" content="Limpieza de fachadas y techos, paneles solares, inspección, fumigación y Tours 360 con drones. Piloto RPAS certificado." />
   <!-- twitter:image lo pone initSEO() desde GSE.siteUrl -->
 
   <!-- Schema.org JSON-LD (LocalBusiness + FAQPage) lo inyecta initSEO() desde data.js -->
@@ -37,19 +37,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261216" />
 
   <!-- Favicon: miniatura en la pestaña del navegador -->
   <link rel="icon" type="image/png" sizes="32x32" href="img/gse-favicon.png" />
   <link rel="apple-touch-icon" href="img/gse-favicon.png" />
 
-  <!-- model-viewer: componente 3D de Google para .glb -->
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <link rel="preload" as="image" href="img/mini-5-pro.png" />
 </head>
 <body>
-
-  <!-- ── 3D Drone Canvas (pointer-events: none) ─────────── -->
-  <canvas id="droneCanvas" aria-hidden="true"></canvas>
 
   <!-- ── Cursor glow ────────────────────────────────────── -->
   <div id="cursorGlow" aria-hidden="true"></div>
@@ -69,6 +65,7 @@
 
       <ul class="nav-links" role="list">
         <li><a href="#servicios"     class="nav-link">Servicios</a></li>
+        <li><a href="#trabajo-real"  class="nav-link">Trabajo real</a></li>
         <li><a href="#nosotros"      class="nav-link">Nosotros</a></li>
         <li><a href="#mision-vision" class="nav-link">Misión &amp; Visión</a></li>
         <li><a href="#faq"           class="nav-link">FAQ</a></li>
@@ -92,6 +89,7 @@
   <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menú móvil" hidden>
     <ul role="list">
       <li><a href="#servicios"     class="mob-link">Servicios</a></li>
+      <li><a href="#trabajo-real"  class="mob-link">Trabajo real</a></li>
       <li><a href="#nosotros"      class="mob-link">Nosotros</a></li>
       <li><a href="#mision-vision" class="mob-link">Misión &amp; Visión</a></li>
       <li><a href="#faq"           class="mob-link">FAQ</a></li>
@@ -111,7 +109,7 @@
   <section id="hero" aria-label="Presentación">
 
     <!-- ── Video background ──────────────────────────────── -->
-    <video autoplay muted loop playsinline webkit-playsinline x5-playsinline class="hero-bg-video" aria-hidden="true">
+    <video autoplay muted loop playsinline webkit-playsinline x5-playsinline class="hero-bg-video" poster="img/matrice-techo.jpg" aria-hidden="true">
       <source src="video.mp4" type="video/mp4" />
     </video>
     <div class="hero-bg-video-overlay" aria-hidden="true"></div>
@@ -169,6 +167,53 @@
 
 
       <div class="services-grid" id="servicesGrid" role="list"></div>
+
+      <div class="tours-banner reveal-up">
+        <div class="tours-banner-body">
+          <h3>Tours <span class="highlight">360°</span> interactivos</h3>
+          <p>Recorridos aéreos e interactivos para inmobiliarias, proyectos y terrenos: tu cliente explora la propiedad completa desde su teléfono, como si estuviera ahí.</p>
+        </div>
+        <img src="img/mini-5-pro.png" alt="DJI Mini 5 Pro usado para los Tours 360 de GSE" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       TRABAJO REAL — fotos exactas de operaciones de GSE
+  ══════════════════════════════════════════════════════ -->
+  <section id="trabajo-real" aria-label="Trabajo real de GSE">
+    <div class="container">
+      <header class="section-header reveal-up">
+        <span class="section-label">Resultados, no promesas</span>
+        <h2>Trabajo <span class="highlight">real</span> de GSE</h2>
+        <p>Fotografías exactas de nuestras operaciones de limpieza con dron en Honduras</p>
+      </header>
+      <div class="real-gallery">
+        <figure class="reveal-up">
+          <img src="img/matrice-torre.jpg" alt="Matrice de GSE lavando con chorro a presión la base de una torre" loading="lazy" style="object-position:center 34%" />
+          <figcaption>Limpieza de torre en altura<small>Chorro dirigido, sin andamios ni escaleras</small></figcaption>
+        </figure>
+        <figure class="reveal-up">
+          <img src="img/matrice-borde-techo.jpg" alt="Vista cercana del Matrice lavando el borde de una cubierta" loading="lazy" style="object-position:center 68%" />
+          <figcaption>Lavado de borde de cubierta<small>Alta presión controlada, metro a metro</small></figcaption>
+        </figure>
+        <figure class="reveal-up">
+          <img src="img/matrice-cubierta.jpg" alt="Matrice trabajando sobre la cubierta completa de un edificio" loading="lazy" style="object-position:18% 72%" />
+          <figcaption>Limpieza de cubierta<small>El dron recorre el techo sin pisarlo</small></figcaption>
+        </figure>
+        <figure class="reveal-up">
+          <img src="img/control-dji-pantalla.jpg" alt="Pantalla del control DJI mostrando altura, distancia y cámara en vivo" loading="lazy" style="object-position:center 44%" />
+          <figcaption>Control en vivo<small>Altura, distancia y cámara en pantalla</small></figcaption>
+        </figure>
+        <figure class="reveal-up">
+          <img src="img/piloto-control.jpg" alt="Piloto de GSE al mando del control DJI durante la operación" loading="lazy" style="object-position:center 66%" />
+          <figcaption>Operación supervisada<small>Piloto certificado al mando todo el vuelo</small></figcaption>
+        </figure>
+        <figure class="reveal-up">
+          <img src="img/matrice-en-tierra.jpg" alt="Matrice de GSE en tierra, listo para despegar, con la zona delimitada con un cono" loading="lazy" style="object-position:20% center" />
+          <figcaption>Equipo listo en tierra<small>Zona delimitada antes de despegar</small></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -279,6 +324,7 @@
                 <label for="f-service">Servicio de interés</label>
                 <select id="f-service" name="servicio" required>
                   <option value="">Selecciona un servicio</option>
+                  <option value="Tours 360 interactivos">Tours 360 interactivos</option>
                   <!-- JS populates options from GSE.servicios -->
                 </select>
               </div>
@@ -313,7 +359,7 @@
               <polyline points="22 4 12 14.01 9 11.01"/>
             </svg>
             <h3>Mensaje enviado</h3>
-            <p>Nos pondremos en contacto en menos de 2 horas.</p>
+            <p>Nos pondremos en contacto en menos de 24 horas.</p>
           </div>
 
         </div><!-- /form-wrapper -->
@@ -357,30 +403,15 @@
     </svg>
   </a>
 
-  <!-- Drone 3D flotante fijo — sigue el mouse en toda la página -->
+  <!-- Mini 5 Pro flotante: en teléfono acompaña al bajar; en computadora
+       reemplaza al mouse siguiendo el puntero (pointer-events: none) -->
   <div class="drone-fixed-wrap" id="heroDroneFloat" aria-hidden="true">
-    <model-viewer
-      id="droneModel"
-      src="dji_mavic_air_drone.glb"
-      alt="DJI Mavic Air Drone 3D"
-      camera-controls
-      disable-zoom
-      disable-pan
-      interaction-prompt="none"
-      shadow-intensity="2"
-      exposure="1.0"
-      tone-mapping="aces"
-      environment-image="legacy"
-      camera-orbit="0deg 75deg 105%"
-      interpolation-decay="80"
-      style="background: transparent;"
-      class="drone-model-viewer">
-    </model-viewer>
+    <img id="droneImg" class="drone-mini-img" src="img/mini-5-pro.png"
+         alt="" width="1000" height="318" decoding="async" />
   </div>
 
   <!-- ── Scripts ─────────────────────────────────────────── -->
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=20261216"></script>
+  <script src="app.js?v=20261216"></script>
 </body>
 </html>
