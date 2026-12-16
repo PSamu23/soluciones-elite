@@ -1,64 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  DOMINIO: www.solucioneselite.com
-  Si cambias el dominio, actualiza también GSE.siteUrl en data.js
+  Grupo Soluciones Élite — www.solucioneselite.com
+  Sitio de una página: solo se lista la URL canónica indexable.
+  Las secciones (#servicios, #contacto, etc.) no son URLs separadas
+  para Google, por eso no van como entradas del sitemap.
 -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <!-- Página principal -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.solucioneselite.com/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.solucioneselite.com/img/matrice-fachada.jpg</image:loc>
+      <image:title>Limpieza de fachadas con drones en Honduras — Grupo Soluciones Élite</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.solucioneselite.com/img/matrice-cubierta.jpg</image:loc>
+      <image:title>Limpieza de techos y cubiertas con dron Matrice en Honduras</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.solucioneselite.com/img/matrice-torre.jpg</image:loc>
+      <image:title>Limpieza de torre en altura con dron en Honduras</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.solucioneselite.com/img/mini-5-pro.png</image:loc>
+      <image:title>DJI Mini 5 Pro de GSE para Tours 360 e inspección en Honduras</image:title>
+    </image:image>
   </url>
-
-  <!-- Sección Servicios -->
-  <url>
-    <loc>https://www.solucioneselite.com/#servicios</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Sección Trabajo real -->
-  <url>
-    <loc>https://www.solucioneselite.com/#trabajo-real</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Sección Nosotros -->
-  <url>
-    <loc>https://www.solucioneselite.com/#nosotros</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Sección Misión y Visión -->
-  <url>
-    <loc>https://www.solucioneselite.com/#mision-vision</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- Sección FAQ -->
-  <url>
-    <loc>https://www.solucioneselite.com/#faq</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Sección Contacto -->
-  <url>
-    <loc>https://www.solucioneselite.com/#contacto</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
 </urlset>

@@ -1681,3 +1681,6 @@ footer {
   .service-body { padding: 24px 22px 28px; }
   .service-tag { margin-left: 22px; margin-right: 22px; }
 }
+
+/* FAQ estática (SEO sin JS; app.js la reemplaza por el acordeón) */
+.faq-question-static { padding: 22px 24px 0; color: #012C3C; font-size: 1.05rem; }

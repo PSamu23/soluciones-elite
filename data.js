@@ -23,15 +23,15 @@ const GSE = {
   empresa: {
     nombre:            "Grupo Soluciones Élite",
     slogan:            "Nos elevamos juntos",
-    descripcion:       "Primera y única empresa de limpieza con drones en Honduras: limpieza de fachadas y techos, paneles solares, inspección, fumigación y Tours 360, con piloto RPAS certificado conforme a la normativa de la AHAC.",
+    descripcion:       "Empresa hondureña de limpieza e inspección con drones, con sede en San Pedro Sula y cobertura en todo Honduras: limpieza de fachadas, techos y paneles solares, inspección termográfica, fumigación agrícola y Tours 360 interactivos, con piloto RPAS certificado y operaciones conforme a la normativa de la AHAC.",
     whatsapp:          "+50489775763",          // ← EDITAR: número con código de país
     whatsappMensaje:   "Hola! Me interesa conocer más sobre sus servicios de drones. ¿Me pueden dar información?",
     email:             "ventas@solucioneselite.com",  // ← EDITAR
     telefono:          "+504 8977-5763",             // ← EDITAR
-    ubicacion:         "Honduras, San Pedro Sula", // ← EDITAR
+    ubicacion:         "San Pedro Sula, Cortés, Honduras", // ← EDITAR
     instagram:         "https://www.instagram.com/gruposolucioneselite/",  // ← URL completa
     facebook:          "https://www.facebook.com/profile.php?id=61582240800999", // ← URL completa
-    tiktok:            "https://www.tiktok.com/@gruposolucioneselite?_r=1&_t=ZP-95v6MVxVZsd",  // ← EDITAR: URL completa de TikTok (ej: "https://www.tiktok.com/@gruposolucioneselite")
+    tiktok:            "https://www.tiktok.com/@gruposolucioneselite",  // ← EDITAR: URL completa de TikTok (ej: "https://www.tiktok.com/@gruposolucioneselite")
     logoUrl:           "",  // ← EDITAR: ruta a logo PNG/SVG (dejar vacío para usar texto)
   },
 
@@ -47,10 +47,10 @@ const GSE = {
 
   /* ── HERO ─────────────────────────────────────────────── */
   hero: {
-    badge:          "Pioneros en Honduras -Tecnología de Punta en Drones",
-    titulo:         "Soluciones Aéreas de",
-    tituloDestacado:"Alta Precisión",
-    subtitulo:      "Limpiamos e inspeccionamos fachadas, techos y paneles solares con drones profesionales, sin andamios y sin poner en riesgo a tu personal. Operamos conforme a la normativa de la AHAC.",
+    badge:          "San Pedro Sula, Honduras · Piloto RPAS certificado AHAC",
+    titulo:         "Limpieza con drones en",
+    tituloDestacado:"Honduras",
+    subtitulo:      "Limpiamos e inspeccionamos fachadas, techos y paneles solares con drones profesionales en San Pedro Sula y todo Honduras, sin andamios y sin poner en riesgo a tu personal. Operamos conforme a la normativa de la AHAC.",
     botonPrimario:  "Contáctanos por WhatsApp",
     botonSecundario:"Ver Servicios",
   },
@@ -63,7 +63,7 @@ servicios: [
     imagen:         "img/matrice-fachada.jpg",
     imagenAlt:      "Matrice de GSE lavando con chorro a presión la cornisa de una fachada",
     imagenPosicion: "center 32%",
-    titulo:         "Limpieza de Fachadas y Techos",
+    titulo:         "Limpieza de Fachadas y Techos con Drones",
     descripcion:    "Utilizamos drones de alta presión diseñados para la limpieza de cristales y fachadas en altura, eliminando la necesidad de andamios y reduciendo significativamente los tiempos de ejecución.",
     caracteristicas:[
       "Limpieza sin andamios",
@@ -78,7 +78,7 @@ servicios: [
     imagenAlt:      "DJI Matrice M400 lavando una fila de paneles solares con lanza negra, boquilla de punta naranja y manguera negra suspendida",
     imagenPosicion: "55% 30%",
     etiqueta:       "Imagen referencial · equipo GSE",
-    titulo:         "Limpieza de Paneles Solares",
+    titulo:         "Limpieza de Paneles Solares con Drones",
     descripcion:    "Nuestros drones aplican soluciones de limpieza de forma uniforme y delicada, eliminando polvo y suciedad sin riesgo de dañar las celdas solares.",
     caracteristicas:[
       "Limpieza sin contacto directo",
@@ -92,7 +92,7 @@ servicios: [
     imagen:         "img/control-dji-operacion.jpg",
     imagenAlt:      "Control DJI de GSE en operación, mostrando el techo en vivo durante el vuelo",
     imagenPosicion: "center 42%",
-    titulo:         "Inspección de Fachadas y Techos",
+    titulo:         "Inspección Termográfica de Fachadas y Techos",
     descripcion:    "Detectamos patologías estructurales mediante cámaras de alta resolución y sensores térmicos, permitiendo mantenimiento preventivo sin infraestructura pesada.",
     caracteristicas:[
       "Cámaras de alta resolución",
@@ -107,7 +107,7 @@ servicios: [
     imagenAlt:      "Foto publicitaria de DJI: Agras T55 fumigando un cultivo",
     imagenPosicion: "center 46%",
     etiqueta:       "Equipo a incorporar · DJI Agras T55",
-    titulo:         "Fumigación con Drones",
+    titulo:         "Fumigación Agrícola con Drones",
     descripcion:    "Fumigación agrícola de grandes extensiones de forma rápida, precisa y eficiente, con distribución homogénea del producto. Servicio en incorporación con el DJI Agras T55.",
     caracteristicas:[
       "Tecnología ULV",
@@ -154,6 +154,10 @@ servicios: [
   /* ── FAQ ─────────────────────────────────────────────── */
 preguntas: [
   {
+    pregunta: "¿Qué servicios con drones ofrece Grupo Soluciones Élite en Honduras?",
+    respuesta: "Limpieza de fachadas y techos, limpieza de paneles solares, inspección termográfica de fachadas y techos, fumigación agrícola (servicio en incorporación con el DJI Agras T55) y Tours 360 interactivos.",
+  },
+  {
     pregunta: "¿Qué tipos de drones utilizan?",
     respuesta: "Trabajamos con el DJI Matrice M400 para limpieza e inspección industrial y el DJI Mini 5 Pro para inspección, fotografía aérea y Tours 360. La fumigación se incorporará con el DJI Agras T55.",
   },
@@ -163,7 +167,7 @@ preguntas: [
   },
   {
     pregunta: "¿En qué zonas geográficas operan?",
-    respuesta: "Operamos a nivel nacional, con capacidad de movilizarnos a cualquier zona del país, incluyendo áreas de difícil acceso.",
+    respuesta: "Operamos a nivel nacional, con capacidad de movilizarnos a cualquier zona del país, incluyendo áreas de difícil acceso. Nuestra sede está en San Pedro Sula, Cortés, Honduras.",
   },
   {
     pregunta: "¿Cuánto tiempo tarda un proyecto típico?",
@@ -175,7 +179,7 @@ preguntas: [
   },
   {
     pregunta: "¿Cómo solicito una cotización?",
-    respuesta: "Puedes contactarnos por WhatsApp, teléfono o correo electrónico. Te responderemos con una propuesta personalizada en menos de 24 horas.",
+    respuesta: "Puedes contactarnos por WhatsApp al +504 8977-5763, por correo a ventas@solucioneselite.com o con el formulario de esta página. Te responderemos con una propuesta personalizada en menos de 24 horas.",
   },
   {
     pregunta: "¿Cuentan con seguros o respaldo en sus operaciones?",
@@ -189,8 +193,8 @@ preguntas: [
 
   /* ── CONTACTO ─────────────────────────────────────────── */
   contacto: {
-    titulo:    "¿Listo para Elevarte?",
-    subtitulo: "Contáctanos ahora y recibe una cotización personalizada sin costo",
+    titulo:    "Cotizá tu servicio con drones en Honduras",
+    subtitulo: "Contáctanos desde San Pedro Sula o cualquier zona de Honduras y recibe una cotización personalizada sin costo, por WhatsApp, correo o el formulario.",
     boton:     "Hablar por WhatsApp ahora",
   },
 

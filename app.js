@@ -36,12 +36,12 @@ const ICONS = {
 };
 
 /* ============================================================
-   1. SEO — canonical, og:url, og:image, JSON-LD (desde data.js)
+   1. SEO — canonical, og:url, og:image (JSON-LD estático en index.html)
    ============================================================ */
 function initSEO() {
   const url = (GSE.siteUrl || '').replace(/\/$/, '');
   const e   = GSE.empresa;
-  const image = url + '/img/gse-favicon.png';
+  const image = url + '/img/matrice-cubierta.jpg';
 
   /* ── Canonical ────────────────────────────────────────── */
   let canonical = document.querySelector('link[rel="canonical"]');
@@ -69,57 +69,9 @@ function initSEO() {
   setMeta('meta[property="og:image"]',  image);
   setMeta('meta[name="twitter:image"]', image);
 
-  /* ── JSON-LD LocalBusiness ────────────────────────────── */
-  const localBusiness = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: e.nombre,
-    description: e.descripcion,
-    url: url + '/',
-    logo: url + '/img/gse-logo.png',
-    image: image,
-    telephone: e.whatsapp,
-    email: e.email,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'San Pedro Sula',
-      addressRegion: 'Cortés',
-      addressCountry: 'HN',
-    },
-    areaServed: { '@type': 'Country', name: 'Honduras' },
-    sameAs: [
-      e.instagram,
-      e.facebook,
-    ],
-    openingHours: 'Mo-Fr 08:00-17:00',
-    priceRange: '$$',
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Servicios con Drones',
-      itemListElement: GSE.servicios.map(s => ({
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: s.titulo },
-      })),
-    },
-  };
-
-  /* ── JSON-LD FAQPage (las preguntas de data.js sirven para Google) ── */
-  const faqPage = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: GSE.preguntas.map(q => ({
-      '@type': 'Question',
-      name: q.pregunta,
-      acceptedAnswer: { '@type': 'Answer', text: q.respuesta },
-    })),
-  };
-
-  [localBusiness, faqPage].forEach(schema => {
-    const s = document.createElement('script');
-    s.type = 'application/ld+json';
-    s.textContent = JSON.stringify(schema);
-    document.head.appendChild(s);
-  });
+  /* JSON-LD (ProfessionalService/LocalBusiness + WebSite + FAQPage)
+     está estático en el <head> de index.html para que Google y los
+     buscadores de IA lo lean sin ejecutar JavaScript. No duplicar aquí. */
 }
 
 /* ============================================================
@@ -219,7 +171,7 @@ function populateContent() {
 
   // --- Contact ---
   const cTitle = $('#contact-title');
-  if (cTitle) cTitle.innerHTML = d.contacto.titulo.replace('Elevarte', '<span class="highlight" style="-webkit-text-fill-color:inherit;color:var(--c-gold)">Elevarte</span>');
+  if (cTitle) cTitle.innerHTML = d.contacto.titulo.replace('Honduras', '<span class="highlight" style="-webkit-text-fill-color:inherit;color:var(--c-gold)">Honduras</span>');
   const cSub = $('#contact-sub');
   if (cSub) cSub.textContent = d.contacto.subtitulo;
   const cBtn = $('#contact-btn-text');
